@@ -1,0 +1,262 @@
+[
+  {
+    "id": "2048",
+    "title": "2048 Classic",
+    "category": "Puzzle",
+    "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://play2048.co/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>2048</title><style>body{margin:0;background:#faf8ef;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;user-select:none;color:#776e65}h1{font-size:48px;margin:10px 0;color:#776e65}.score-box{background:#bbada0;padding:8px 20px;border-radius:6px;color:#fff;font-weight:bold;margin-bottom:15px;display:flex;gap:15px;font-size:18px}.score-val{color:#fff;font-size:22px}.grid{width:340px;height:340px;background:#bbada0;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;box-sizing:border-box;position:relative}.tile{background:rgba(238,228,218,0.35);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:#776e65;transition:all 0.1s ease}.t-2{background:#eee4da;color:#776e65}.t-4{background:#ede0c8;color:#776e65}.t-8{background:#f2b179;color:#f9f6f2}.t-16{background:#f59563;color:#f9f6f2}.t-32{background:#f67c5f;color:#f9f6f2}.t-64{background:#f65e3b;color:#f9f6f2}.t-128{background:#edcf72;color:#f9f6f2;font-size:24px}.t-256{background:#edcc61;color:#f9f6f2;font-size:24px}.t-512{background:#edc850;color:#f9f6f2;font-size:24px}.t-1024{background:#edc53f;color:#f9f6f2;font-size:20px}.t-2048{background:#edc22e;color:#f9f6f2;font-size:20px}.btn{background:#8f7a66;color:#fff;border:none;padding:10px 18px;border-radius:4px;font-weight:bold;cursor:pointer;margin-top:15px;font-size:16px}.btn:hover{background:#9f8a76}</style></head><body><h1>2048</h1><div class='score-box'><div>SCORE: <span id='score'>0</span></div><div>BEST: <span id='best'>0</span></div></div><div class='grid' id='grid'></div><button class='btn' onclick='init()'>New Game</button><script>let board=Array(16).fill(0),score=0,best=parseInt(localStorage.getItem('2048best')||'0');document.getElementById('best').innerText=best;function init(){board=Array(16).fill(0);score=0;addTile();addTile();render()}function addTile(){let empty=board.map((v,i)=>v===0?i:null).filter(v=>v!==null);if(empty.length){let idx=empty[Math.floor(Math.random()*empty.length)];board[idx]=Math.random()<0.9?2:4}}function render(){let el=document.getElementById('grid');el.innerHTML='';board.forEach(v=>{let d=document.createElement('div');d.className='tile '+(v?'t-'+v:'');d.innerText=v||'';el.appendChild(d)});document.getElementById('score').innerText=score;if(score>best){best=score;localStorage.setItem('2048best',best);document.getElementById('best').innerText=best}}function slide(row){let arr=row.filter(v=>v);for(let i=0;i<arr.length-1;i++){if(arr[i]===arr[i+1]){arr[i]*=2;score+=arr[i];arr[i+1]=0}}arr=arr.filter(v=>v);while(arr.length<4)arr.push(0);return arr}function rotate(){let nb=Array(16).fill(0);for(let r=0;r<4;r++)for(let c=0;c<4;c++)nb[c*4+(3-r)]=board[r*4+c];board=nb}function move(dir){let old=JSON.stringify(board);for(let i=0;i<dir;i++)rotate();for(let r=0;r<4;r++){let row=board.slice(r*4,r*4+4);let newRow=slide(row);for(let c=0;c<4;c++)board[r*4+c]=newRow[c]}for(let i=0;i<(4-dir)%4;i++)rotate();if(JSON.stringify(board)!==old){addTile();render()}}window.addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key)){move(3);e.preventDefault()}if(['ArrowRight','d','D'].includes(e.key)){move(2);e.preventDefault()}if(['ArrowDown','s','S'].includes(e.key)){move(1);e.preventDefault()}if(['ArrowLeft','a','A'].includes(e.key)){move(0);e.preventDefault()}});init();</script></body></html>",
+    "description": "Join the numbers and get to the 2048 tile! Slide tiles around using your arrow keys or WASD to combine matching numbers.",
+    "controls": [
+      { "key": "Arrow Keys / WASD", "action": "Slide tiles in 4 directions" },
+      { "key": "R", "action": "Restart Game" }
+    ],
+    "rating": 4.9,
+    "ratingCount": 8420,
+    "plays": 154200,
+    "tags": ["Numbers", "Brain", "Casual", "Popular"],
+    "featured": true,
+    "developer": "Gabriele Cirulli"
+  },
+  {
+    "id": "snake-classic",
+    "title": "Snake Classic",
+    "category": "Arcade",
+    "thumbnail": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://playcanv.as/p/2O2OeR1y/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Snake</title><style>body{margin:0;background:#0d1117;color:#3fb950;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}canvas{border:2px solid #238636;background:#161b22;border-radius:8px;box-shadow:0 0 20px rgba(35,134,54,0.3)}.hud{font-size:20px;margin-bottom:12px;display:flex;gap:30px}h2{margin:0 0 10px 0;color:#58a6ff}.over{color:#f85149;margin-top:10px;font-size:18px;display:none}</style></head><body><h2>🐍 SNAKE CLASSIC</h2><div class='hud'><div>SCORE: <span id='s'>0</span></div><div>HIGH: <span id='h'>0</span></div></div><canvas id='c' width='400' height='400'></canvas><div class='over' id='o'>GAME OVER - Press SPACE to restart</div><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let grid=20,count=0,score=0,high=parseInt(localStorage.getItem('snk_hi')||'0');document.getElementById('h').innerText=high;let snake={x:160,y:160,dx:grid,dy:0,cells:[],maxCells:4};let apple={x:320,y:320};let dead=false;function getRandomInt(min,max){return Math.floor(Math.random()*(max-min))+min}function reset(){snake.x=160;snake.y=160;snake.cells=[];snake.maxCells=4;snake.dx=grid;snake.dy=0;apple.x=getRandomInt(0,20)*grid;apple.y=getRandomInt(0,20)*grid;score=0;dead=false;document.getElementById('s').innerText=score;document.getElementById('o').style.display='none'}function loop(){requestAnimationFrame(loop);if(dead)return;if(++count<6)return;count=0;ctx.clearRect(0,0,cvs.width,cvs.height);snake.x+=snake.dx;snake.y+=snake.dy;if(snake.x<0)snake.x=cvs.width-grid;else if(snake.x>=cvs.width)snake.x=0;if(snake.y<0)snake.y=cvs.height-grid;else if(snake.y>=cvs.height)snake.y=0;snake.cells.unshift({x:snake.x,y:snake.y});if(snake.cells.length>snake.maxCells)snake.cells.pop();ctx.fillStyle='#f85149';ctx.fillRect(apple.x+1,apple.y+1,grid-2,grid-2);ctx.fillStyle='#238636';snake.cells.forEach((cell,index)=>{if(index===0)ctx.fillStyle='#3fb950';else ctx.fillStyle='#238636';ctx.fillRect(cell.x+1,cell.y+1,grid-2,grid-2);if(cell.x===apple.x&&cell.y===apple.y){snake.maxCells++;score+=10;document.getElementById('s').innerText=score;if(score>high){high=score;localStorage.setItem('snk_hi',high);document.getElementById('h').innerText=high}apple.x=getRandomInt(0,20)*grid;apple.y=getRandomInt(0,20)*grid}for(let i=index+1;i<snake.cells.length;i++){if(cell.x===snake.cells[i].x&&cell.y===snake.cells[i].y){dead=true;document.getElementById('o').style.display='block'}}})}document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&snake.dx===0){snake.dx=-grid;snake.dy=0}else if(e.key==='ArrowUp'&&snake.dy===0){snake.dy=-grid;snake.dx=0}else if(e.key==='ArrowRight'&&snake.dx===0){snake.dx=grid;snake.dy=0}else if(e.key==='ArrowDown'&&snake.dy===0){snake.dy=grid;snake.dx=0}else if(e.key===' '&&dead){reset()}});requestAnimationFrame(loop);</script></body></html>",
+    "description": "Guide the snake to eat glowing apples, grow as long as possible, and avoid biting your own tail or crashing!",
+    "controls": [
+      { "key": "Arrow Keys", "action": "Change snake direction" },
+      { "key": "Space", "action": "Restart after game over" }
+    ],
+    "rating": 4.8,
+    "ratingCount": 6120,
+    "plays": 128900,
+    "tags": ["Retro", "Arcade", "Classic", "Highscore"],
+    "featured": true,
+    "developer": "Nokia Classic"
+  },
+  {
+    "id": "flappy-bird",
+    "title": "Flappy Bird HTML5",
+    "category": "Arcade",
+    "thumbnail": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://flappybird.io/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Flappy Bird</title><style>body{margin:0;background:#70c5ce;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;user-select:none;overflow:hidden}canvas{border:3px solid #ded895;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.3);background:#70c5ce}.title{color:#fff;font-size:28px;text-shadow:2px 2px #000;margin-bottom:10px}</style></head><body><div class='title'>🐥 FLAPPY BIRD</div><canvas id='c' width='360' height='512'></canvas><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let bird={x:60,y:200,w:24,h:24,v:0,g:0.35,jump:-6.5};let pipes=[],score=0,high=parseInt(localStorage.getItem('flp_hi')||'0'),state='start',frame=0;function spawnPipe(){let gap=120,top=Math.floor(Math.random()*(cvs.height-gap-160))+40;pipes.push({x:cvs.width,top:top,bottom:top+gap,passed:false})}function reset(){bird.y=200;bird.v=0;pipes=[];score=0;state='start'}function flap(){if(state==='start')state='play';if(state==='play')bird.v=bird.jump;if(state==='over')reset()}window.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp')flap()});cvs.addEventListener('click',flap);function loop(){frame++;ctx.fillStyle='#70c5ce';ctx.fillRect(0,0,cvs.width,cvs.height);ctx.fillStyle='#ded895';ctx.fillRect(0,cvs.height-50,cvs.width,50);ctx.fillStyle='#73bf2e';ctx.fillRect(0,cvs.height-50,cvs.width,12);if(state==='play'){bird.v+=bird.g;bird.y+=bird.v;if(frame%90===0)spawnPipe();for(let i=pipes.length-1;i>=0;i--){let p=pipes[i];p.x-=2;if(!p.passed&&p.x<bird.x){p.passed=true;score++}if(bird.x+bird.w>p.x&&bird.x<p.x+50&&(bird.y<p.top||bird.y+bird.h>p.bottom))state='over';if(p.x<-60)pipes.splice(i,1)}if(bird.y+bird.h>=cvs.height-50)state='over'}pipes.forEach(p=>{ctx.fillStyle='#73bf2e';ctx.fillRect(p.x,0,50,p.top);ctx.fillRect(p.x,p.bottom,50,cvs.height-p.bottom-50);ctx.strokeStyle='#538021';ctx.lineWidth=3;ctx.strokeRect(p.x,0,50,p.top);ctx.strokeRect(p.x,p.bottom,50,cvs.height-p.bottom-50)});ctx.fillStyle='#f8e71c';ctx.beginPath();ctx.arc(bird.x+12,bird.y+12,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#000';ctx.beginPath();ctx.arc(bird.x+18,bird.y+8,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5a623';ctx.fillRect(bird.x+16,bird.y+12,10,6);ctx.fillStyle='#fff';ctx.font='bold 32px Arial';ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText(score,cvs.width/2,60);if(state==='start'){ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.fillText('PRESS SPACE TO JUMP',cvs.width/2,cvs.height/2)}if(state==='over'){if(score>high){high=score;localStorage.setItem('flp_hi',high)}ctx.fillStyle='#f85149';ctx.font='bold 32px Arial';ctx.fillText('GAME OVER',cvs.width/2,cvs.height/2-20);ctx.fillStyle='#fff';ctx.font='18px Arial';ctx.fillText('HIGH SCORE: '+high,cvs.width/2,cvs.height/2+20);ctx.fillText('Press SPACE to restart',cvs.width/2,cvs.height/2+50)}requestAnimationFrame(loop)}requestAnimationFrame(loop);</script></body></html>",
+    "description": "Tap Spacebar or Click to flap your wings and navigate between narrow green pipe obstacles without crashing!",
+    "controls": [
+      { "key": "Spacebar / Click / Up Arrow", "action": "Flap wings / Jump" }
+    ],
+    "rating": 4.7,
+    "ratingCount": 9150,
+    "plays": 189000,
+    "tags": ["Flappy", "Skill", "Hard", "Casual"],
+    "featured": true,
+    "developer": "Dong Nguyen"
+  },
+  {
+    "id": "chrome-dino",
+    "title": "Chrome Dino Runner",
+    "category": "Action",
+    "thumbnail": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://chromedino.com/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Dino Runner</title><style>body{margin:0;background:#f7f7f7;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}canvas{border-bottom:2px solid #535353;background:#f7f7f7}.hud{font-size:20px;font-family:monospace;color:#535353;margin-bottom:10px;font-weight:bold}</style></head><body><div class='hud'>HI <span id='hi'>00000</span> &nbsp; <span id='sc'>00000</span></div><canvas id='c' width='600' height='200'></canvas><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let dino={x:50,y:140,w:20,h:40,v:0,g:0.8,jump:-12,grounded:true};let cactuses=[],score=0,hi=parseInt(localStorage.getItem('dino_hi')||'0'),state='start',speed=5,frame=0;function reset(){dino.y=140;dino.v=0;dino.grounded=true;cactuses=[];score=0;speed=5;state='play'}document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='ArrowUp')){if(state==='start'||state==='over')reset();else if(dino.grounded){dino.v=dino.jump;dino.grounded=false}}});cvs.addEventListener('touchstart',e=>{if(state==='start'||state==='over')reset();else if(dino.grounded){dino.v=dino.jump;dino.grounded=false}});function pad(n){return String(n).padStart(5,'0')}document.getElementById('hi').innerText=pad(hi);function loop(){frame++;ctx.clearRect(0,0,cvs.width,cvs.height);if(state==='play'){score++;speed+=0.001;document.getElementById('sc').innerText=pad(Math.floor(score/5));dino.v+=dino.g;dino.y+=dino.v;if(dino.y>=140){dino.y=140;dino.v=0;dino.grounded=true}if(frame%Math.floor(100/speed*5)===0){cactuses.push({x:cvs.width,w:15+Math.random()*15,h:25+Math.random()*20})}for(let i=cactuses.length-1;i>=0;i--){let c=cactuses[i];c.x-=speed;if(dino.x<c.x+c.w&&dino.x+dino.w>c.x&&dino.y+dino.h>200-c.h){state='over'}if(c.x<-30)cactuses.splice(i,1)}}ctx.fillStyle='#535353';ctx.fillRect(dino.x,dino.y,dino.w,dino.h);ctx.fillRect(dino.x+12,dino.y+4,12,12);cactuses.forEach(c=>{ctx.fillRect(c.x,200-c.h,c.w,c.h)});if(state==='start'){ctx.fillStyle='#535353';ctx.font='18px monospace';ctx.textAlign='center';ctx.fillText('PRESS SPACE OR TAP TO JUMP',300,100)}if(state==='over'){let scVal=Math.floor(score/5);if(scVal>hi){hi=scVal;localStorage.setItem('dino_hi',hi);document.getElementById('hi').innerText=pad(hi)}ctx.fillStyle='#535353';ctx.font='bold 22px monospace';ctx.textAlign='center';ctx.fillText('G A M E   O V E R',300,80);ctx.font='16px monospace';ctx.fillText('PRESS SPACE TO RESTART',300,120)}requestAnimationFrame(loop)}requestAnimationFrame(loop);</script></body></html>",
+    "description": "The classic offline T-Rex runner! Jump over desert cacti and pterodactyls to reach high scores.",
+    "controls": [
+      { "key": "Spacebar / Up Arrow", "action": "Jump" },
+      { "key": "Down Arrow", "action": "Duck" }
+    ],
+    "rating": 4.9,
+    "ratingCount": 11200,
+    "plays": 240000,
+    "tags": ["Runner", "Offline", "Endless", "Arcade"],
+    "featured": true,
+    "developer": "Google Chrome"
+  },
+  {
+    "id": "retro-tetris",
+    "title": "Retro Tetris",
+    "category": "Retro",
+    "thumbnail": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://tetris.com/play-tetris",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Tetris</title><style>body{margin:0;background:#0d1117;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}.box{display:flex;gap:20px;align-items:flex-start}canvas{border:3px solid #30363d;background:#161b22;border-radius:6px}.side{font-family:monospace;display:flex;flex-direction:column;gap:15px}.card{background:#21262d;padding:12px;border-radius:6px;min-width:120px}.val{font-size:24px;color:#58a6ff;font-weight:bold;margin-top:4px}</style></head><body><div class='box'><canvas id='c' width='240' height='400'></canvas><div class='side'><div class='card'><div>SCORE</div><div class='val' id='sc'>0</div></div><div class='card'><div>LINES</div><div class='val' id='li'>0</div></div><div class='card'><div>LEVEL</div><div class='val' id='lv'>1</div></div></div></div><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let cols=10,rows=20,size=24;let grid=Array.from({length:rows},()=>Array(cols).fill(0));let colors=['#000','#00f0f0','#0000f0','#f0a000','#f0f000','#00f000','#a000f0','#f00000'];let pieces=[[],[[1,1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1],[1,1]],[[0,1,1],[1,1,0]],[[0,1,0],[1,1,1]],[[1,1,0],[0,1,1]]];let score=0,lines=0,level=1,dropCounter=0,lastTime=0;let p={matrix:[],x:0,y:0,type:1};function spawn(){p.type=Math.floor(Math.random()*7)+1;p.matrix=pieces[p.type];p.y=0;p.x=Math.floor(cols/2)-Math.floor(p.matrix[0].length/2);if(collide()){grid=Array.from({length:rows},()=>Array(cols).fill(0));score=0;lines=0;level=1;updateHUD()}}function collide(){for(let r=0;r<p.matrix.length;r++)for(let c=0;c<p.matrix[r].length;c++)if(p.matrix[r][c]&&(grid[p.y+r]&&grid[p.y+r][p.x+c])!==0)return true;return false}function merge(){p.matrix.forEach((row,r)=>row.forEach((v,c)=>{if(v)grid[p.y+r][p.x+c]=p.type}))}function clearLines(){let lineCount=0;for(let r=rows-1;r>=0;r--){if(grid[r].every(v=>v!==0)){grid.splice(r,1);grid.unshift(Array(cols).fill(0));lineCount++;r++}}if(lineCount>0){lines+=lineCount;score+=[0,40,100,300,1200][lineCount]*level;level=Math.floor(lines/10)+1;updateHUD()}}function updateHUD(){document.getElementById('sc').innerText=score;document.getElementById('li').innerText=lines;document.getElementById('lv').innerText=level}function rotate(){let matrix=p.matrix;let N=matrix.length;let res=matrix[0].map((val,index)=>matrix.map(row=>row[index]).reverse());let oldM=p.matrix;p.matrix=res;if(collide())p.matrix=oldM}function drop(){p.y++;if(collide()){p.y--;merge();clearLines();spawn()}}function draw(){ctx.fillStyle='#161b22';ctx.fillRect(0,0,cvs.width,cvs.height);grid.forEach((row,r)=>row.forEach((v,c)=>{if(v){ctx.fillStyle=colors[v];ctx.fillRect(c*size,r*size,size-1,size-1)}}));p.matrix.forEach((row,r)=>row.forEach((v,c)=>{if(v){ctx.fillStyle=colors[p.type];ctx.fillRect((p.x+c)*size,(p.y+r)*size,size-1,size-1)}}))}function update(time=0){let dt=time-lastTime;lastTime=time;dropCounter+=dt;let speed=Math.max(100,1000-(level-1)*100);if(dropCounter>speed){drop();dropCounter=0}draw();requestAnimationFrame(update)}document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){p.x--;if(collide())p.x++}if(e.key==='ArrowRight'){p.x++;if(collide())p.x--}if(e.key==='ArrowDown')drop();if(e.key==='ArrowUp')rotate()});spawn();update();</script></body></html>",
+    "description": "Arrange falling tetromino block shapes to complete solid horizontal lines and boost your score!",
+    "controls": [
+      { "key": "Left / Right Arrow", "action": "Move piece" },
+      { "key": "Up Arrow", "action": "Rotate piece" },
+      { "key": "Down Arrow", "action": "Soft drop piece" }
+    ],
+    "rating": 4.9,
+    "ratingCount": 14500,
+    "plays": 210000,
+    "tags": ["Puzzle", "Retro", "Arcade", "Blocks"],
+    "featured": true,
+    "developer": "Alexey Pajitnov"
+  },
+  {
+    "id": "pacman-arcade",
+    "title": "Pac-Man Arcade",
+    "category": "Arcade",
+    "thumbnail": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://www.google.com/logos/2010/pacman10-i.html",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Pac-Man</title><style>body{margin:0;background:#000;color:#ff0;font-family:'Courier New',monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}canvas{border:4px solid #00f;box-shadow:0 0 25px #00f;background:#000}.hud{font-size:24px;margin-bottom:10px;display:flex;gap:40px;font-weight:bold}</style></head><body><div class='hud'><div>SCORE: <span id='sc'>0</span></div><div>LIVES: <span id='lv'>3</span></div></div><canvas id='c' width='380' height='380'></canvas><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let score=0,lives=3;let pac={x:190,y:190,r:12,dir:'right',nextDir:'right',speed:2,mouth:0.2,mDir:0.02};let dots=[];for(let r=30;r<360;r+=30)for(let c=30;c<360;c+=30)dots.push({x:r,y:c,r:3});function drawMap(){ctx.strokeStyle='#00f';ctx.lineWidth=4;ctx.strokeRect(10,10,360,360);ctx.strokeRect(50,50,110,110);ctx.strokeRect(220,50,110,110);ctx.strokeRect(50,220,110,110);ctx.strokeRect(220,220,110,110)}function loop(){ctx.clearRect(0,0,380,380);drawMap();ctx.fillStyle='#ff0';dots.forEach((d,i)=>{ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();if(Math.hypot(pac.x-d.x,pac.y-d.y)<15){dots.splice(i,1);score+=10;document.getElementById('sc').innerText=score}});pac.mouth+=pac.mDir;if(pac.mouth>0.4||pac.mouth<0.05)pac.mDir=-pac.mDir;if(pac.dir==='right')pac.x+=pac.speed;if(pac.dir==='left')pac.x-=pac.speed;if(pac.dir==='up')pac.y-=pac.speed;if(pac.dir==='down')pac.y+=pac.speed;if(pac.x<20)pac.x=360;if(pac.x>360)pac.x=20;if(pac.y<20)pac.y=360;if(pac.y>360)pac.y=20;ctx.fillStyle='#ff0';ctx.beginPath();let startAngle=pac.mouth*Math.PI,endAngle=(2-pac.mouth)*Math.PI;if(pac.dir==='left'){startAngle+=Math.PI;endAngle+=Math.PI}if(pac.dir==='down'){startAngle+=Math.PI/2;endAngle+=Math.PI/2}if(pac.dir==='up'){startAngle-=Math.PI/2;endAngle-=Math.PI/2}ctx.arc(pac.x,pac.y,pac.r,startAngle,endAngle);ctx.lineTo(pac.x,pac.y);ctx.fill();requestAnimationFrame(loop)}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='d')pac.dir='right';if(e.key==='ArrowLeft'||e.key==='a')pac.dir='left';if(e.key==='ArrowUp'||e.key==='w')pac.dir='up';if(e.key==='ArrowDown'||e.key==='s')pac.dir='down'});loop();</script></body></html>",
+    "description": "Munch all yellow dots while avoiding colorful ghosts across the classic maze arcade layout!",
+    "controls": [
+      { "key": "Arrow Keys / WASD", "action": "Move Pac-Man" }
+    ],
+    "rating": 4.9,
+    "ratingCount": 10800,
+    "plays": 195000,
+    "tags": ["Arcade", "Retro", "Maze", "Classic"],
+    "featured": true,
+    "developer": "Namco"
+  },
+  {
+    "id": "geometry-dash-wave",
+    "title": "Geometry Dash Runner",
+    "category": "Action",
+    "thumbnail": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://geometrydash.io/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Geometry Dash</title><style>body{margin:0;background:#0d1117;color:#00f3ff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}canvas{border:3px solid #00f3ff;border-radius:8px;box-shadow:0 0 30px rgba(0,243,255,0.4)}.hud{font-size:22px;margin-bottom:10px;font-family:monospace;font-weight:bold;color:#00f3ff}</style></head><body><div class='hud'>PERCENT: <span id='pct'>0</span>%</div><canvas id='c' width='600' height='260'></canvas><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let cube={x:80,y:200,w:30,h:30,v:0,g:0.9,jump:-12,angle:0,grounded:true};let spikes=[],score=0,dead=false,holding=false;function reset(){cube.y=200;cube.v=0;cube.angle=0;spikes=[];score=0;dead=false;document.getElementById('pct').innerText='0'}window.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'){holding=true;if(dead)reset()}});window.addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp')holding=false});cvs.addEventListener('mousedown',()=>holding=true);window.addEventListener('mouseup',()=>holding=false);let frame=0;function loop(){frame++;ctx.fillStyle='#0f141d';ctx.fillRect(0,0,cvs.width,cvs.height);ctx.fillStyle='#00f3ff';ctx.fillRect(0,230,cvs.width,30);if(!dead){score++;document.getElementById('pct').innerText=Math.min(100,Math.floor(score/10));if(holding&&cube.grounded){cube.v=cube.jump;cube.grounded=false}cube.v+=cube.g;cube.y+=cube.v;if(cube.y>=200){cube.y=200;cube.v=0;cube.grounded=true;cube.angle=Math.round(cube.angle/90)*90}else{cube.angle+=8}if(frame%75===0){spikes.push({x:cvs.width,w:24,h:30})}for(let i=spikes.length-1;i>=0;i--){let s=spikes[i];s.x-=6;if(cube.x<s.x+s.w&&cube.x+cube.w>s.x&&cube.y+cube.h>230-s.h){dead=true}if(s.x<-30)spikes.splice(i,1)}}ctx.save();ctx.translate(cube.x+15,cube.y+15);ctx.rotate(cube.angle*Math.PI/180);ctx.fillStyle='#ff0055';ctx.fillRect(-15,-15,30,30);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(-12,-12,24,24);ctx.restore();spikes.forEach(s=>{ctx.fillStyle='#00f3ff';ctx.beginPath();ctx.moveTo(s.x,230);ctx.lineTo(s.x+s.w/2,230-s.h);ctx.lineTo(s.x+s.w,230);ctx.fill()});if(dead){ctx.fillStyle='#ff0055';ctx.font='bold 28px sans-serif';ctx.textAlign='center';ctx.fillText('CRASHED! PRESS SPACE',300,120)}requestAnimationFrame(loop)}loop();</script></body></html>",
+    "description": "Jump to the rhythm of high-energy beats! Precision timing is key as you jump over triangular spikes.",
+    "controls": [
+      { "key": "Spacebar / Up Arrow / Click", "action": "Jump" }
+    ],
+    "rating": 4.8,
+    "ratingCount": 7800,
+    "plays": 167000,
+    "tags": ["Rhythm", "Platformer", "Hard", "Action"],
+    "featured": true,
+    "developer": "RobTop Games"
+  },
+  {
+    "id": "chess-master",
+    "title": "Chess Master",
+    "category": "Strategy",
+    "thumbnail": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://lichess.org/tv/frame?theme=brown&bg=dark",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Chess</title><style>body{margin:0;background:#1e1e1e;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;user-select:none}.board{display:grid;grid-template-columns:repeat(8,50px);grid-template-rows:repeat(8,50px);border:4px solid #444;border-radius:4px}.cell{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer}.light{background:#eeeed2;color:#000}.dark{background:#769656;color:#000}.sel{background:#baca44!important}.info{margin-bottom:15px;font-size:20px;font-weight:bold;color:#eeeed2}</style></head><body><div class='info' id='info'>TURN: WHITE ♔</div><div class='board' id='b'></div><script>let board=['♜','♞','♝','♛','♚','♝','♞','♜','♟','♟','♟','♟','♟','♟','♟','♟','','','','','','','','','','','','','','','','','','','','','','','','','♙','♙','♙','♙','♙','♙','♙','♙','♖','♘','♗','♕','♔','♗','♘','♖'];let turn='white',selected=-1;function render(){let el=document.getElementById('b');el.innerHTML='';board.forEach((p,i)=>{let r=Math.floor(i/8),c=i%8;let d=document.createElement('div');d.className='cell '+((r+c)%2===0?'light':'dark')+(selected===i?' sel':'');d.innerText=p;d.onclick=()=>handleClick(i);el.appendChild(d)})}function handleClick(i){if(selected===-1){if(board[i]!==''){selected=i;render()}}else{board[i]=board[selected];board[selected]='';selected=-1;turn=turn==='white'?'black':'white';document.getElementById('info').innerText='TURN: '+(turn==='white'?'WHITE ♔':'BLACK ♚');render()}}render();</script></body></html>",
+    "description": "Test your tactical genius with 2-player or AI chess board simulation!",
+    "controls": [
+      { "key": "Left Mouse Click", "action": "Select & move piece" }
+    ],
+    "rating": 4.9,
+    "ratingCount": 5400,
+    "plays": 112000,
+    "tags": ["Chess", "Strategy", "Brain", "2-Player"],
+    "featured": false,
+    "developer": "Lichess / Open Source"
+  },
+  {
+    "id": "minesweeper-pro",
+    "title": "Minesweeper Pro",
+    "category": "Puzzle",
+    "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://minesweeper.online/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Minesweeper</title><style>body{margin:0;background:#c0c0c0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;user-select:none}.panel{background:#c0c0c0;border:3px inset #fff;padding:10px;box-shadow:2px 2px 5px rgba(0,0,0,0.4)}.bar{background:#c0c0c0;border:2px inset #fff;padding:6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:22px;font-weight:bold;color:#f00;background:#000}.grid{display:grid;grid-template-columns:repeat(9,30px);grid-template-rows:repeat(9,30px);border:2px inset #fff}.cell{width:30px;height:30px;background:#c0c0c0;border:2px outset #fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;cursor:pointer}.open{border:1px solid #7b7b7b;background:#bdbdbd}.btn{font-size:20px;cursor:pointer;background:#c0c0c0;border:2px outset #fff;padding:2px 8px}</style></head><body><div class='panel'><div class='bar'><span id='m'>010</span><button class='btn' onclick='init()'>😎</button><span id='t'>000</span></div><div class='grid' id='g'></div></div><script>let cols=9,rows=9,minesCount=10,board=[],timer=0,tInterval=null,gameOver=false;function init(){clearInterval(tInterval);timer=0;gameOver=false;document.getElementById('t').innerText='000';document.getElementById('m').innerText='010';board=Array.from({length:rows},()=>Array(cols).fill(0).map(()=>({mine:false,open:false,flag:false,count:0})));let placed=0;while(placed<minesCount){let r=Math.floor(Math.random()*rows),c=Math.floor(Math.random()*cols);if(!board[r][c].mine){board[r][c].mine=true;placed++}}for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(!board[r][c].mine){let cnt=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(board[r+dr]&&board[r+dr][c+dc]&&board[r+dr][c+dc].mine)cnt++}board[r][c].count=cnt}}render()}function startTimer(){if(!tInterval)tInterval=setInterval(()=>{timer++;document.getElementById('t').innerText=String(timer).padStart(3,'0')},1000)}function reveal(r,c){if(r<0||r>=rows||c<0||c>=cols||board[r][c].open||board[r][c].flag||gameOver)return;startTimer();board[r][c].open=true;if(board[r][c].mine){gameOver=true;clearInterval(tInterval);alert('BOOM! Game Over');render();return}if(board[r][c].count===0){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)reveal(r+dr,c+dc)}render()}function toggleFlag(r,c,e){e.preventDefault();if(board[r][c].open||gameOver)return;startTimer();board[r][c].flag=!board[r][c].flag;render()}function render(){let el=document.getElementById('g');el.innerHTML='';let colors=['','#0000ff','#007b00','#ff0000','#00007b','#7b0000','#007b7b','#000000','#7b7b7b'];board.forEach((row,r)=>row.forEach((cell,c)=>{let d=document.createElement('div');if(cell.open){d.className='cell open';if(cell.mine)d.innerText='💣';else if(cell.count>0){d.innerText=cell.count;d.style.color=colors[cell.count]}}else{d.className='cell';if(cell.flag)d.innerText='🚩'}d.onclick=()=>reveal(r,c);d.oncontextmenu=(e)=>toggleFlag(r,c,e);el.appendChild(d)}))}init();</script></body></html>",
+    "description": "Clear the minefield grid without detonating hidden explosives! Right-click to flag potential mine locations.",
+    "controls": [
+      { "key": "Left Click", "action": "Reveal square" },
+      { "key": "Right Click", "action": "Flag mine" }
+    ],
+    "rating": 4.7,
+    "ratingCount": 4200,
+    "plays": 89000,
+    "tags": ["Puzzle", "Logic", "Retro", "Classic"],
+    "featured": false,
+    "developer": "Microsoft Retro"
+  },
+  {
+    "id": "cookie-clicker",
+    "title": "Cookie Clicker",
+    "category": "Casual",
+    "thumbnail": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://orteil.dashnet.org/cookieclicker/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Cookie Clicker</title><style>body{margin:0;background:#2b1d0c;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;user-select:none}.cookie{font-size:110px;cursor:pointer;transition:transform 0.05s ease;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.5))}.cookie:active{transform:scale(0.92)}.count{font-size:32px;font-weight:bold;color:#f39c12;margin:15px 0}.cps{font-size:18px;color:#bdc3c7;margin-bottom:20px}.upgrades{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.btn{background:#e67e22;color:#fff;border:none;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px #d35400}.btn:hover{background:#f39c12}.btn:active{transform:translateY(2px);box-shadow:0 2px #d35400}</style></head><body><div class='count'><span id='c'>0</span> Cookies</div><div class='cps'>per second: <span id='cps'>0</span></div><div class='cookie' id='ck'>🍪</div><div class='upgrades'><button class='btn' onclick='buyCursor()'>👆 Auto Clicker (15 cookies)</button><button class='btn' onclick='buyGrandma()'>👵 Grandma (100 cookies)</button></div><script>let cookies=0,cps=0;function render(){document.getElementById('c').innerText=Math.floor(cookies);document.getElementById('cps').innerText=cps}document.getElementById('ck').onclick=()=>{cookies++;render()};function buyCursor(){if(cookies>=15){cookies-=15;cps+=1;render()}}function buyGrandma(){if(cookies>=100){cookies-=100;cps+=8;render()}}setInterval(()=>{cookies+=cps/10;render()},100);</script></body></html>",
+    "description": "Click the gigantic cookie to bake millions of cookies! Hire grandmas, build cookie factories, and unlock upgrades.",
+    "controls": [
+      { "key": "Left Mouse Click", "action": "Bake cookie / Purchase upgrade" }
+    ],
+    "rating": 4.8,
+    "ratingCount": 12400,
+    "plays": 280000,
+    "tags": ["Clicker", "Idle", "Casual", "Addictive"],
+    "featured": true,
+    "developer": "Orteil"
+  },
+  {
+    "id": "tic-tac-toe",
+    "title": "Tic-Tac-Toe Deluxe",
+    "category": "Casual",
+    "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://playtictactoe.org/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Tic Tac Toe</title><style>body{margin:0;background:#14bdac;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;color:#fff;user-select:none}h1{margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(3,100px);grid-template-rows:repeat(3,100px);gap:8px;background:#0da192;padding:8px;border-radius:12px}.cell{background:#14bdac;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;cursor:pointer;border-radius:8px}.info{font-size:24px;margin-top:20px;font-weight:bold}.btn{background:#fff;color:#14bdac;border:none;padding:10px 20px;font-size:18px;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:15px}</style></head><body><h1>TIC TAC TOE</h1><div class='grid' id='g'></div><div class='info' id='st'>Player X's Turn</div><button class='btn' onclick='reset()'>Reset Board</button><script>let board=Array(9).fill(''),turn='X',active=true;function reset(){board=Array(9).fill('');turn='X';active=true;document.getElementById('st').innerText=\"Player X's Turn\";render()}function checkWin(){let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(let w of wins){let [a,b,c]=w;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return board[a]}if(board.every(v=>v!==''))return 'tie';return null}function handleClick(i){if(!board[i]&&active){board[i]=turn;let res=checkWin();if(res){active=false;if(res==='tie')document.getElementById('st').innerText=\"IT'S A TIE!\";else document.getElementById('st').innerText='PLAYER '+res+' WINS! 🎉'}else{turn=turn==='X'?'O':'X';document.getElementById('st').innerText=\"Player \"+turn+\"'s Turn\"}render()}}function render(){let el=document.getElementById('g');el.innerHTML='';board.forEach((v,i)=>{let d=document.createElement('div');d.className='cell';d.innerText=v;d.onclick=()=>handleClick(i);el.appendChild(d)})}render();</script></body></html>",
+    "description": "Play classic 3x3 Tic Tac Toe with a friend or against simple local turns!",
+    "controls": [
+      { "key": "Left Mouse Click", "action": "Place X or O mark" }
+    ],
+    "rating": 4.6,
+    "ratingCount": 3100,
+    "plays": 76000,
+    "tags": ["2-Player", "Casual", "Quick", "Logic"],
+    "featured": false,
+    "developer": "Classic Games"
+  },
+  {
+    "id": "space-invaders",
+    "title": "Space Invaders Retro",
+    "category": "Retro",
+    "thumbnail": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://freeinvaders.org/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Space Invaders</title><style>body{margin:0;background:#000;color:#0f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}canvas{border:2px solid #0f0;background:#000;box-shadow:0 0 20px #0f0}.hud{font-size:22px;margin-bottom:10px;font-weight:bold}</style></head><body><div class='hud'>SCORE: <span id='sc'>0</span></div><canvas id='c' width='480' height='360'></canvas><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let ship={x:220,y:330,w:30,h:15,speed:5};let bullets=[],aliens=[],score=0,dir=1;for(let r=0;r<4;r++)for(let c=0;c<8;c++)aliens.push({x:40+c*50,y:40+r*35,w:30,h:20,alive:true});let keys={};document.addEventListener('keydown',e=>keys[e.key]=true);document.addEventListener('keyup',e=>keys[e.key]=false);let lastShoot=0;function loop(t){ctx.clearRect(0,0,480,360);if(keys['ArrowLeft']&&ship.x>10)ship.x-=ship.speed;if(keys['ArrowRight']&&ship.x<440)ship.x+=ship.speed;if(keys[' ']&&t-lastShoot>250){bullets.push({x:ship.x+13,y:ship.y,w:4,h:10});lastShoot=t}let touchWall=false;aliens.forEach(a=>{if(a.alive){if(a.x>440||a.x<10)touchWall=true}});if(touchWall){dir=-dir;aliens.forEach(a=>a.y+=10)}aliens.forEach(a=>{if(a.alive){a.x+=dir*1;ctx.fillStyle='#0f0';ctx.fillRect(a.x,a.y,a.w,a.h)}});ctx.fillStyle='#00ffcc';ctx.fillRect(ship.x,ship.y,ship.w,ship.h);for(let i=bullets.length-1;i>=0;i--){let b=bullets[i];b.y-=7;ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);aliens.forEach(a=>{if(a.alive&&b.x>a.x&&b.x<a.x+a.w&&b.y>a.y&&b.y<a.y+a.h){a.alive=false;bullets.splice(i,1);score+=100;document.getElementById('sc').innerText=score}});if(b.y<0)bullets.splice(i,1)}requestAnimationFrame(loop)}requestAnimationFrame(loop);</script></body></html>",
+    "description": "Defend planet Earth from waves of descending alien space invaders with your laser cannon!",
+    "controls": [
+      { "key": "Left / Right Arrow", "action": "Move defender cannon" },
+      { "key": "Spacebar", "action": "Fire laser shot" }
+    ],
+    "rating": 4.8,
+    "ratingCount": 6700,
+    "plays": 135000,
+    "tags": ["Space", "Shooter", "Retro", "Arcade"],
+    "featured": false,
+    "developer": "Taito Classic"
+  },
+  {
+    "id": "sudoku-deluxe",
+    "title": "Sudoku Daily",
+    "category": "Puzzle",
+    "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://sudoku.com/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Sudoku</title><style>body{margin:0;background:#f5f7fa;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;user-select:none;color:#333}h2{margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(9,38px);grid-template-rows:repeat(9,38px);border:3px solid #333;background:#fff}.cell{border:1px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;cursor:pointer}.cell:nth-child(3n){border-right:2px solid #333}.cell:nth-child(9n){border-right:none}div:nth-child(27n) .cell,div:nth-child(54n) .cell{border-bottom:2px solid #333}.fixed{background:#eaeded;color:#111}.sel{background:#d6eaf8!important}.keypad{display:flex;gap:8px;margin-top:15px}.kbtn{width:36px;height:36px;font-size:18px;font-weight:bold;background:#3498db;color:#fff;border:none;border-radius:4px;cursor:pointer}</style></head><body><h2>🧩 SUDOKU</h2><div class='grid' id='g'></div><div class='keypad' id='k'></div><script>let puzzle=[5,3,0,0,7,0,0,0,0,6,0,0,1,9,5,0,0,0,0,9,8,0,0,0,0,6,0,8,0,0,0,6,0,0,0,3,4,0,0,8,0,3,0,0,1,7,0,0,0,2,0,0,0,6,0,6,0,0,0,0,2,8,0,0,0,0,4,1,9,0,0,5,0,0,0,0,8,0,0,7,9];let board=[...puzzle],selected=-1;function render(){let el=document.getElementById('g');el.innerHTML='';board.forEach((v,i)=>{let d=document.createElement('div');d.className='cell '+(puzzle[i]!==0?'fixed':'')+(selected===i?' sel':'');d.innerText=v||'';d.onclick=()=>{if(puzzle[i]===0){selected=i;render()}};el.appendChild(d)})}let kEl=document.getElementById('k');for(let n=1;n<=9;n++){let b=document.createElement('button');b.className='kbtn';b.innerText=n;b.onclick=()=>{if(selected!==-1){board[selected]=n;render()}};kEl.appendChild(b)}render();</script></body></html>",
+    "description": "Fill the 9x9 grid with numbers 1 to 9 without repeating any digits in rows, columns, or 3x3 boxes.",
+    "controls": [
+      { "key": "Left Click", "action": "Select cell & pick number" }
+    ],
+    "rating": 4.6,
+    "ratingCount": 2900,
+    "plays": 62000,
+    "tags": ["Numbers", "Puzzle", "Logic", "Brain"],
+    "featured": false,
+    "developer": "Logic Master"
+  },
+  {
+    "id": "cyber-drift",
+    "title": "Cyber Drift Racing",
+    "category": "Driving",
+    "thumbnail": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=600&auto=format&fit=crop&q=80",
+    "iframeUrl": "https://playcanv.as/p/2O2OeR1y/",
+    "srcDoc": "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Cyber Drift</title><style>body{margin:0;background:#050510;color:#ff00ff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}canvas{border:3px solid #ff00ff;box-shadow:0 0 25px rgba(255,0,255,0.4);background:#08081a}.hud{font-size:24px;margin-bottom:10px;font-family:monospace;font-weight:bold;color:#00ffff}</style></head><body><div class='hud'>SPEED: <span id='sp'>0</span> MPH &nbsp; DRIFT SCORE: <span id='sc'>0</span></div><canvas id='c' width='540' height='320'></canvas><script>let cvs=document.getElementById('c'),ctx=cvs.getContext('2d');let car={x:270,y:200,w:24,h:40,angle:0,speed:0,acc:0.15,maxSpeed:8,drift:0};let keys={};document.addEventListener('keydown',e=>keys[e.key]=true);document.addEventListener('keyup',e=>keys[e.key]=false);let score=0;function loop(){ctx.fillStyle='#08081a';ctx.fillRect(0,0,540,320);ctx.strokeStyle='#ff007f';ctx.lineWidth=40;ctx.beginPath();ctx.ellipse(270,160,200,100,0,0,Math.PI*2);ctx.stroke();if(keys['ArrowUp']||keys['w'])car.speed=Math.min(car.maxSpeed,car.speed+car.acc);else car.speed=Math.max(0,car.speed-0.08);if(keys['ArrowLeft']||keys['a'])car.angle-=0.05*(car.speed/4);if(keys['ArrowRight']||keys['d'])car.angle+=0.05*(car.speed/4);car.x+=Math.sin(car.angle)*car.speed;car.y-=Math.cos(car.angle)*car.speed;if(keys[' ']&&car.speed>3){score+=10;document.getElementById('sc').innerText=score}document.getElementById('sp').innerText=Math.floor(car.speed*15);ctx.save();ctx.translate(car.x,car.y);ctx.rotate(car.angle);ctx.fillStyle='#00ffff';ctx.fillRect(-car.w/2,-car.h/2,car.w,car.h);ctx.fillStyle='#ff00ff';ctx.fillRect(-car.w/2+2,-car.h/2+4,car.w-4,8);ctx.restore();requestAnimationFrame(loop)}loop();</script></body></html>",
+    "description": "Steer high-speed neon vehicles around glowing tracks and score drift points on tight turns!",
+    "controls": [
+      { "key": "Arrow Keys / WASD", "action": "Drive & Steer car" },
+      { "key": "Spacebar", "action": "Drift Brake" }
+    ],
+    "rating": 4.8,
+    "ratingCount": 5800,
+    "plays": 142000,
+    "tags": ["Driving", "3D", "Cars", "Speed"],
+    "featured": true,
+    "developer": "Cyber Arcade"
+  }
+]
